@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Snake AI Game — Classic snake with an AI opponent using A* pathfinding">
+  <meta name="author" content="">
+  <title>Snake AI — Play Against the Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">SNAKE <span class="logo-accent">AI</span></h1>
+      <div class="header-controls">
+        <div class="score-group">
+          <div class="score-box player-score">
+            <span class="score-label">You</span>
+            <span id="player-score" class="score-value">0</span>
+          </div>
+          <div class="score-box ai-score">
+            <span class="score-label">AI</span>
+            <span id="ai-score" class="score-value">0</span>
+          </div>
+        </div>
+        <div class="high-score-box">
+          <span class="score-label">Best</span>
+          <span id="high-score" class="score-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Game Container -->
+    <main class="game-container">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Start Screen Overlay -->
+      <div id="start-screen" class="overlay">
+        <div class="overlay-content">
+          <h2 class="overlay-title">SNAKE <span class="logo-accent">AI</span></h2>
+          <p class="overlay-subtitle">Classic snake with an AI opponent</p>
+
+          <div class="settings-group">
+            <label class="setting-label">Difficulty</label>
+            <div class="button-group" id="difficulty-select">
+              <button class="btn-option" data-value="easy">Easy</button>
+              <button class="btn-option active" data-value="medium">Medium</button>
+              <button class="btn-option" data-value="hard">Hard</button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <label class="setting-label">Mode</label>
+            <div class="button-group" id="mode-select">
+              <button class="btn-option active" data-value="ai">vs AI</button>
+              <button class="btn-option" data-value="solo">Solo</button>
+            </div>
+          </div>
+
+          <button id="start-btn" class="btn-primary">
+            <span>Start Game</span>
+            <kbd>Enter</kbd>
+          </button>
+
+          <div class="controls-hint">
+            <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move</p>
+            <p><kbd>Space</kbd> to pause · <kbd>M</kbd> to mute</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-screen" class="overlay hidden">
+        <div class="overlay-content">
+          <h2 class="overlay-title">Paused</h2>
+          <p class="overlay-subtitle">Press <kbd>Space</kbd> to resume</p>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-screen" class="overlay hidden">
+        <div class="overlay-content">
+          <h2 class="overlay-title" id="gameover-title">Game Over</h2>
+          <p class="overlay-subtitle" id="gameover-reason"></p>
+
+          <div class="final-scores">
+            <div class="final-score player-final">
+              <span class="final-label">Your Score</span>
+              <span id="final-player-score" class="final-value">0</span>
+            </div>
+            <div class="final-score ai-final">
+              <span class="final-label">AI Score</span>
+              <span id="final-ai-score" class="final-value">0</span>
+            </div>
+          </div>
+
+          <button id="restart-btn" class="btn-primary">
+            <span>Play Again</span>
+            <kbd>Enter</kbd>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button id="mute-btn" class="icon-btn" title="Toggle sound">
+        <svg id="sound-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <svg id="sound-off-icon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+      <span class="footer-text">Arrow keys or WASD to move · Space to pause</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
